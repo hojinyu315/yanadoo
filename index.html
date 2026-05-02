@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>유호진 포트폴리오 — 야나두</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #FFF8D6;
+  --border: rgba(0,0,0,0.08);
+  --text: #1A1A1A;
+  --text-2: rgba(0,0,0,0.5);
+  --text-3: rgba(0,0,0,0.32);
+  --accent: #F5B942;
+  --font: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --max: 960px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+  padding-bottom: 160px;
+}
+
+/* ── 네비 ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250,250,250,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-logo .badge {
+  background: var(--accent);
+  color: #1A1A1A;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.3px;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a.active {
+  background: var(--accent);
+  color: #1A1A1A;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.nav-links a.active:hover { color: #1A1A1A; }
+
+/* ── 히어로 ── */
+.hero {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 96px 40px 80px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: end;
+}
+.hero-left {}
+.hero-company-logo {
+  display: block;
+  height: clamp(24px, 3vw, 36px);
+  width: auto;
+  margin-bottom: 16px;
+}
+.hero-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-size: clamp(28px, 3.8vw, 42px);
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: -1.5px;
+  line-height: 1.3;
+  word-break: keep-all;
+  margin-bottom: 24px;
+}
+.hero-title mark {
+  background: none;
+  color: var(--accent);
+}
+.hero-desc {
+  font-size: 14.5px;
+  color: var(--text-2);
+  line-height: 1.8;
+  word-break: keep-all;
+  max-width: 520px;
+}
+.hero-photo {
+  width: 148px;
+  height: 185px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* ── 핵심 수치 ── */
+.metrics {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 52px 40px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.metric-item {
+  padding-right: 40px;
+  border-right: 1px solid var(--border);
+}
+.metric-item:last-child { border-right: none; padding-right: 0; padding-left: 40px; }
+.metric-item:nth-child(2) { padding: 0 40px; }
+.metric-num {
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: -1.5px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.metric-label {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+/* ── 공통 섹션 wrap ── */
+.section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 72px 40px;
+  border-bottom: 1px solid var(--border);
+}
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 40px;
+}
+
+/* ── PHILOSOPHY ── */
+.philosophy-headline {
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: -1px;
+  line-height: 1.3;
+  word-break: keep-all;
+  margin-bottom: 56px;
+  max-width: 640px;
+}
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+}
+.philosophy-card {
+  padding: 28px 28px 28px 0;
+  border-right: 1px solid var(--border);
+}
+.philosophy-card:last-child { border-right: none; padding-right: 0; padding-left: 28px; }
+.philosophy-card:nth-child(2) { padding: 28px; }
+.philosophy-quote {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.5;
+  letter-spacing: -0.3px;
+  margin-bottom: 10px;
+  word-break: keep-all;
+}
+.philosophy-quote::before {
+  content: '"';
+  display: block;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--accent);
+  opacity: 0.6;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.philosophy-body {
+  font-size: 12.5px;
+  color: var(--text-2);
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+/* ── 경력 타임라인 ── */
+.timeline { display: flex; flex-direction: column; }
+.timeline-item {
+  padding: 32px 0 32px 20px;
+  border-left: 2px solid var(--border);
+  position: relative;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 36px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245,185,66,0.25);
+}
+.timeline-item + .timeline-item { border-top: none; margin-top: 0; }
+.timeline-period {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+  margin-bottom: 10px;
+}
+.timeline-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0 48px;
+}
+.timeline-company {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+  padding-top: 2px;
+}
+.timeline-role {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+}
+.timeline-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.timeline-points li {
+  font-size: 13.5px;
+  color: var(--text-2);
+  padding-left: 0;
+  position: relative;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.timeline-points li::before { content: ''; display: none; }
+.timeline-points li strong { color: var(--text); font-weight: 700; }
+.timeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.tag {
+  font-size: 11px;
+  font-weight: 500;
+  color: #D4941A;
+  background: rgba(245,185,66,0.12);
+  border: 1px solid rgba(245,185,66,0.35);
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+/* ── 프로젝트 그리드 ── */
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.project-card {
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+.project-card:hover { background: #FFF8F4; }
+
+.project-thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  background: var(--surface-2);
+  display: block;
+}
+.project-thumb-placeholder {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--text-3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.project-body {
+  padding: 20px 24px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.project-no {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-3);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.project-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.4px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+  word-break: keep-all;
+}
+.project-period {
+  font-size: 11px;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+.project-desc {
+  font-size: 12.5px;
+  color: var(--text-2);
+  line-height: 1.65;
+  word-break: keep-all;
+}
+.project-results {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.result-line {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #D4941A;
+}
+
+/* ── 대외활동 ── */
+/* ── 대외활동 (야나두 스타일) ── */
+.activities-eyebrow {
+  font-size: 12px;
+  color: var(--text-3);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.activities-big-title {
+  font-size: clamp(52px, 9vw, 88px);
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: -3px;
+  text-transform: uppercase;
+  line-height: 0.95;
+  margin-bottom: 28px;
+}
+.activities-divider {
+  border: none;
+  border-top: 2px solid var(--text);
+  margin-bottom: 40px;
+}
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.activity-card {
+  padding: 28px 24px;
+  border-right: 1px solid rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+}
+.activity-card:last-child { border-right: none; }
+.activity-period {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-bottom: 8px;
+}
+.activity-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+  margin-bottom: 12px;
+}
+.activity-bullets {
+  list-style: none;
+  flex: 1;
+  margin-bottom: 20px;
+}
+.activity-bullets li {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.65;
+  padding-left: 14px;
+  position: relative;
+  margin-bottom: 4px;
+  word-break: keep-all;
+}
+.activity-bullets li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--text-3);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.award-btn {
+  display: inline-block;
+  background: var(--text);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 4px;
+  width: fit-content;
+  letter-spacing: -0.2px;
+}
+
+/* ── 푸터 ── */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  background: #FFF8D6;
+  border-top: 1px solid rgba(245,185,66,0.3);
+}
+.footer-contact {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  justify-content: center;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.footer-contact:hover { opacity: 0.7; }
+.footer-name {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.8px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.footer-divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(0,0,0,0.12);
+  flex-shrink: 0;
+}
+.footer-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.footer-cta-label {
+  font-size: 12px;
+  color: var(--text-2);
+  letter-spacing: -0.1px;
+}
+.footer-email-link {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.4px;
+}
+
+/* ── 스크롤 애니메이션 ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-up-delay-1 { transition-delay: 0.1s; }
+.fade-up-delay-2 { transition-delay: 0.2s; }
+.fade-up-delay-3 { transition-delay: 0.3s; }
+
+/* ── 모달 ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 200;
+  overflow-y: auto;
+  padding: 48px 20px;
+}
+.modal-overlay.open { display: flex; justify-content: center; }
+
+.modal {
+  background: #FFFFFF;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 16px;
+  max-width: 760px;
+  width: 100%;
+  padding: 48px;
+  position: relative;
+  align-self: flex-start;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.12);
+}
+.modal-close {
+  position: absolute;
+  top: 20px; right: 24px;
+  background: #F5F5F5;
+  border: 1px solid rgba(0,0,0,0.08);
+  color: var(--text-2);
+  font-size: 16px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+.modal-close:hover { background: rgba(0,0,0,0.06); color: var(--text); }
+
+.modal-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #D4941A;
+  margin-bottom: 10px;
+}
+.modal-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.6px;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.modal-period {
+  font-size: 13px;
+  color: var(--text-2);
+  margin-bottom: 24px;
+}
+.modal-summary {
+  font-size: 14px;
+  color: var(--text-2);
+  background: rgba(245,185,66,0.07);
+  border-left: 3px solid var(--accent);
+  padding: 14px 18px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 10px;
+  line-height: 1.8;
+}
+.modal-section {
+  background: #FFFFFF;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 12px;
+  padding: 18px 20px 16px;
+  margin-top: 10px;
+}
+.modal-section[data-type="contents"] {
+  background: #FFF8D6;
+}
+.modal-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.55);
+  margin-top: 0;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.modal-section-title::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: rgba(0,0,0,0.35);
+}
+.modal-section-title[data-type="problem"]::before { background: #e04040; }
+.modal-section-title[data-type="solution"]::before { background: var(--accent); }
+.modal-section-title[data-type="performance"]::before { background: var(--accent); }
+.modal-section-title[data-type="contents"]::before { background: rgba(0,0,0,0.2); }
+.modal-section .modal-showcase {
+  margin-top: 14px;
+}
+.modal-section .modal-showcase + .modal-showcase {
+  margin-top: 8px;
+}
+.modal-list { list-style: none; }
+.modal-list li {
+  font-size: 13.5px;
+  color: var(--text-2);
+  margin-bottom: 7px;
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.7;
+}
+.modal-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: rgba(0,0,0,0.2);
+  font-size: 11px;
+  top: 2px;
+}
+.modal-list li strong { color: var(--text); font-weight: 600; }
+
+.modal-showcase {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+.modal-showcase-item {
+  position: relative;
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: var(--surface-2);
+  text-decoration: none;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+.modal-showcase-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s, opacity 0.25s;
+}
+.modal-showcase-item:hover img { transform: scale(1.04); opacity: 0.85; }
+.modal-showcase-item .play-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.modal-showcase-item:hover .play-btn { opacity: 1; }
+.modal-showcase-item .play-btn span {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  color: #1A1A1A;
+}
+
+/* ── 야나두 UI ── */
+
+/* Logo */
+.hero-company-logo { display: none; }
+.yana-hero-logo {
+  height: 110px;
+  width: auto;
+  display: block;
+  margin-bottom: -8px;
+  margin-left: -18px;
+}
+
+/* Section eyebrow → tab style */
+.section-eyebrow-wrap {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+.section-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent);
+  position: relative;
+  bottom: -1px;
+}
+
+.philosophy-quote { min-height: 75px; }
+
+/* ── 반응형 ── */
+@media (max-width: 768px) {
+  nav { padding: 0; }
+  .nav-inner { padding: 0 20px; }
+  .hero { padding: 80px 20px 60px; grid-template-columns: 1fr; }
+  .hero-photo { display: none; }
+  .metrics { padding: 40px 20px; }
+  .section { padding: 56px 20px; }
+  .philosophy-grid { grid-template-columns: 1fr; }
+  .philosophy-card { padding: 24px 0; border-right: none; border-bottom: 1px solid var(--border); }
+  .philosophy-card:last-child { border-bottom: none; padding-left: 0; }
+  .philosophy-card:nth-child(2) { padding: 24px 0; }
+  .timeline-body { grid-template-columns: 1fr; gap: 8px; }
+  .project-grid { grid-template-columns: 1fr; }
+  .activity-item { grid-template-columns: 1fr; gap: 8px; }
+  .modal { padding: 32px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 네비 -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="badge">PORTFOLIO</span>유호진
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#career">Career</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#activities">Activities</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- 히어로 -->
+<section class="hero">
+  <div class="hero-left">
+    <img src="yanadoo-logo.avif" alt="Yanadoo" class="yana-hero-logo">
+    <p class="hero-label">Hojin Yoo · Content Marketing PD</p>
+    <h1 class="hero-title">포맷을 설계하고,<br><mark>AI로 구현하는</mark> 콘텐츠 PD</h1>
+    <p class="hero-desc">
+      ChatGPT·Gemini·Kling 파이프라인으로 AI 이미지·영상 생성 포맷을 직접 구축했습니다.<br>
+      데이터로 흥행 요소를 분석하고, 반복 가능한 구조로 만드는 방식으로 일합니다.<br>
+      결과: 435만 조회수·월 1,000만+ 조회수 콘텐츠.
+    </p>
+  </div>
+  <img
+    class="hero-photo"
+    src="../levit/profile.jpg"
+    alt="유호진 프로필"
+    onerror="this.style.display='none'"
+  >
+</section>
+
+<!-- 핵심 수치 -->
+<div class="metrics">
+  <div class="metric-item">
+    <div class="metric-num">1,000만+</div>
+    <div class="metric-label">오리지널 쇼츠 월 최고 조회수</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">435만</div>
+    <div class="metric-label">단일 콘텐츠 최고 조회수 · 좋아요 15만</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">+28.6%</div>
+    <div class="metric-label">극장판 2기 관객 수 증가 (+57,661명)</div>
+  </div>
+</div>
+
+<!-- ABOUT / PHILOSOPHY -->
+<section class="section" id="about" style="background:#FFF8D6;">
+  <div class="section-eyebrow-wrap"><p class="section-eyebrow">About</p></div>
+  <p class="philosophy-headline">실행하고, 결과로 증명합니다.</p>
+  <div class="philosophy-grid">
+    <div class="philosophy-card">
+      <p class="philosophy-quote">쇼츠는 영상 편집이 아니라<br>타겟의 공감과 반응을 유도하는 구조 설계다</p>
+      <p class="philosophy-body">트렌드를 단순히 따르는 게 아니라 콘텐츠 포맷으로 구조화합니다. 밈·패러디를 분해해 캐릭터 IP에 맞는 형식으로 재조립하고, 소비→복귀→구독 파이프라인을 처음부터 설계합니다.</p>
+    </div>
+    <div class="philosophy-card">
+      <p class="philosophy-quote">썸네일은 시각 장식이 아니라 상황 설계다</p>
+      <p class="philosophy-body">씬 캡처에서 감정·반전 중심 구성으로 전환해 CTR을 개선한 것처럼, 데이터를 기준으로 가설을 세우고 A/B 테스트로 검증합니다.<br>직관은 출발점이고 숫자가 결론입니다.</p>
+    </div>
+    <div class="philosophy-card">
+      <p class="philosophy-quote">한 번 통한 구조는<br>반복 가능한 포맷으로 만든다</p>
+      <p class="philosophy-body">435만 조회수 콘텐츠가 나왔을 때 거기서 멈추지 않았습니다. 어떤 구조가 반응을 만들었는지 분해하고, 다음 콘텐츠에 재적용할 수 있는 형태로 만드는 것까지가 기획입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 경력 -->
+<section class="section" id="career">
+  <div class="section-eyebrow-wrap"><p class="section-eyebrow">Career</p></div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-period">2025.08 — 2026.03</div>
+      <div class="timeline-body">
+        <div class="timeline-company">브레드이발소 · 체리툰</div>
+        <div>
+          <div class="timeline-role">PD</div>
+          <ul class="timeline-points">
+            <li>극장판 3기 런칭·티저·메인 예고편 기획·편집 — 평균 조회수 <strong>63만 → 120만 (2배)</strong></li>
+            <li>체리툰 오리지널 숏폼 기획·제작 — <strong>4개월간 300만+ 조회수 6건</strong></li>
+            <li>체리툰 평균 참여율 <strong>76.7% → 80.3%</strong> 개선</li>
+          </ul>
+          <div class="timeline-tags">
+            <span class="tag">숏폼 기획</span><span class="tag">예고편 편집</span><span class="tag">AI 캐릭터 씬</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">2024.07 — 2026.03</div>
+      <div class="timeline-body">
+        <div class="timeline-company">브레드이발소</div>
+        <div>
+          <div class="timeline-role">SNS 콘텐츠 기획 담당 PD</div>
+          <ul class="timeline-points">
+            <li>ChatGPT·Gemini·Kling 활용 <strong>AI 이미지·영상 생성 파이프라인 구축</strong><br>기존 에피소드 자산의 한계를 돌파하는 新포맷 설계</li>
+            <li>트렌드 밈·패러디 기반 오리지널 쇼츠 — <strong>월 1,000만+ 조회수</strong> 2편, 참여율 69% → 72.8%</li>
+            <li>'래퍼 타노스의 과거' <strong>435만 조회수 / 좋아요 15만</strong> (채널 역대 최고)</li>
+            <li>썸네일 A/B 테스트 — <strong>CTR 5.7% → 6.0%</strong>, 구독자 증가율 12%, 수익 $8,500+ 상승</li>
+          </ul>
+          <div class="timeline-tags">
+            <span class="tag">SNS 기획·운영</span><span class="tag">썸네일 A/B 테스트</span><span class="tag">데이터 기반 최적화</span><span class="tag">Kling</span><span class="tag">AI 이미지·영상 생성</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">2021.05 — 2021.11</div>
+      <div class="timeline-body">
+        <div class="timeline-company">CJ ENM 애니메이션부</div>
+        <div>
+          <div class="timeline-role">인턴</div>
+          <ul class="timeline-points">
+            <li>Tooniversus 유튜브 채널 썸네일 기획·디자인 — 감정·궁금증 유발 구성으로 클릭 최적화</li>
+            <li>캐릭터 IP 기반 트렌드 SNS 콘텐츠 기획·제작</li>
+            <li>Premiere Pro · After Effects · Photoshop 활용 편집·디자인 실무</li>
+          </ul>
+          <div class="timeline-tags">
+            <span class="tag">IP 콘텐츠 기획</span><span class="tag">Premiere Pro</span><span class="tag">Photoshop</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 프로젝트 -->
+<section class="section" id="projects">
+  <div class="section-eyebrow-wrap"><p class="section-eyebrow">Projects</p></div>
+  <div class="project-grid">
+
+    <div class="project-card" onclick="openModal('modal-format')">
+      <img class="project-thumb" src="https://hojinyu315.github.io/vyoova/images/thumb-format.jpg" alt="쇼츠 포맷 개선" onerror="this.outerHTML='<div class=\'project-thumb-placeholder\'>Shorts Format</div>'">
+      <div class="project-body">
+        <div class="project-no">01</div>
+        <div class="project-title">브레드이발소 쇼츠 포맷 개선·기획</div>
+        <div class="project-period">2024.07 — 2025.07</div>
+        <div class="project-desc">단순 컷편집 → AI 이미지·영상 생성 파이프라인으로 포맷 전환<br>ChatGPT·LMArena·Kling 활용 신규 씬 제작</div>
+        <div class="project-results">
+          <span class="result-line">→ '래퍼 타노스의 과거' 435만 조회수 · 좋아요 15만 (역대 최고)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('modal-movie3')">
+      <img class="project-thumb" src="https://hojinyu315.github.io/vyoova/images/thumb-movie3.jpg" alt="극장판 3기" onerror="this.outerHTML='<div class=\'project-thumb-placeholder\'>Movie 3 Promo</div>'">
+      <div class="project-body">
+        <div class="project-no">02</div>
+        <div class="project-title">브레드이발소 극장판 3기 홍보 영상 기획·편집</div>
+        <div class="project-period">2025.08 — 2025.10</div>
+        <div class="project-desc">'빌런' 테마 서사 재구성으로 기존 요약 포맷 탈피<br>AI 활용 캐릭터 굿즈 씬으로 홍보 효과 강화</div>
+        <div class="project-results">
+          <span class="result-line">→ 평균 조회수 63만 → 120만 (2배)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('modal-thumbnail')">
+      <img class="project-thumb" src="https://hojinyu315.github.io/vyoova/images/thumb-thumbnail.jpg" alt="썸네일 CTR" onerror="this.outerHTML='<div class=\'project-thumb-placeholder\'>Thumbnail CTR</div>'">
+      <div class="project-body">
+        <div class="project-no">03</div>
+        <div class="project-title">브레드이발소 유튜브 썸네일 기획·CTR 개선</div>
+        <div class="project-period">2024.07 — 2025.02</div>
+        <div class="project-desc">씬 캡처 → 감정·반전 중심 구성 전환 + AI 이미지 생성 도입<br>YouTube Studio A/B 테스트로 데이터 검증</div>
+        <div class="project-results">
+          <span class="result-line">→ CTR 5.7% → 6.0% / 수익 $8,500+ 상승</span>
+          <span class="result-line">→ 구독자 증가율 12% 개선</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('modal-shorts')">
+      <img class="project-thumb" src="https://hojinyu315.github.io/vyoova/images/thumb-shorts.jpg" alt="브레드이발소 오리지널 쇼츠" onerror="this.outerHTML='<div class=\'project-thumb-placeholder\'>Bread Barbershop Shorts</div>'">
+      <div class="project-body">
+        <div class="project-no">04</div>
+        <div class="project-title">브레드이발소 오리지널 쇼츠 기획·운영</div>
+        <div class="project-period">2025.07 — 2026.03</div>
+        <div class="project-desc">Gen Z 타겟 트렌드 밈·패러디 포맷 설계<br>캐릭터 상황극으로 소비→복귀→구독 파이프라인 구조화</div>
+        <div class="project-results">
+          <span class="result-line">→ 월 1,000만+ 조회수 2편 달성</span>
+          <span class="result-line">→ 참여율 69% → 72.8%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('modal-cheritoon')">
+      <img class="project-thumb" src="https://hojinyu315.github.io/vyoova/images/thumb-cheritoon.jpg" alt="체리툰" style="object-position: 50% 30%;" onerror="this.outerHTML='<div class=\'project-thumb-placeholder\'>Cheritoon Shorts</div>'">
+      <div class="project-body">
+        <div class="project-no">05</div>
+        <div class="project-title">체리툰 오리지널 숏폼 기획·제작</div>
+        <div class="project-period">2025.09 — 2026.03</div>
+        <div class="project-desc">시즌3 제작 공백기 이탈 방지 전략<br>캐릭터 개성 기반 상황극으로 소비→복귀→구독 설계</div>
+        <div class="project-results">
+          <span class="result-line">→ 4개월간 300만+ 조회수 6건</span>
+          <span class="result-line">→ 참여율 76.7% → 80.3%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('modal-movie2')">
+      <img class="project-thumb" src="https://hojinyu315.github.io/vyoova/images/thumb-movie2.jpg" alt="극장판 2기" onerror="this.outerHTML='<div class=\'project-thumb-placeholder\'>Movie 2 Promo</div>'">
+      <div class="project-body">
+        <div class="project-no">06</div>
+        <div class="project-title">브레드이발소 극장판 2기 홍보 콘텐츠 기획·제작</div>
+        <div class="project-period">2024.07 — 2024.10</div>
+        <div class="project-desc">Gen Z·가족 타겟 경쾌한 씬 기반 숏폼<br>+ 굿즈·이벤트 시각화 콘텐츠 주기 배포</div>
+        <div class="project-results">
+          <span class="result-line">→ 관객 수 전작 대비 28.6% 증가 (+57,661명)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('modal-crehoho')">
+      <img class="project-thumb" src="https://hojinyu315.github.io/vyoova/images/crehoho-collage.jpg" alt="Crehoho" onerror="this.outerHTML='<div class=\'project-thumb-placeholder\'>Crehoho</div>'">
+      <div class="project-body">
+        <div class="project-no">07</div>
+        <div class="project-title">Crehoho 감정 체험형 콘텐츠 기획</div>
+        <div class="project-period">2023.05 — 2023.11</div>
+        <div class="project-desc">'How are you Now?' — 주관적 감정을 콜라주 아트워크로 시각화<br>콘텐츠→오프라인 체험→굿즈 파이프라인 설계</div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('modal-cjenm')">
+      <img class="project-thumb" src="https://hojinyu315.github.io/vyoova/images/thumb-cjenm.jpg" alt="CJ ENM" onerror="this.outerHTML='<div class=\'project-thumb-placeholder\'>CJ ENM</div>'">
+      <div class="project-body">
+        <div class="project-no">08</div>
+        <div class="project-title">CJ ENM Tooniversus IP 콘텐츠 기획·운영</div>
+        <div class="project-period">2021.05 — 2021.11</div>
+        <div class="project-desc">감정·궁금증 유발 썸네일로 클릭 전환 최적화<br>트렌드 기반 캐릭터 상황극 SNS 콘텐츠 제작</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 대외활동 -->
+<section class="section" id="activities">
+  <div class="section-eyebrow-wrap"><p class="section-eyebrow">Activities</p></div>
+  <div class="activity-grid">
+    <div class="activity-card">
+      <div class="activity-period">2022.02 — 2022.08</div>
+      <div class="activity-name">KT Y 퓨쳐리스트</div>
+      <ul class="activity-bullets">
+        <li>20대 타겟 KT Y 브랜드 마케팅 아이디어 기획</li>
+        <li>콘텐츠 제작 및 디자인 실행</li>
+      </ul>
+      <div class="award-btn">우수상 (팀 3위)</div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-period">2020.02 — 2020.12</div>
+      <div class="activity-name">SKT T 프렌즈</div>
+      <ul class="activity-bullets">
+        <li>OTT Wavve 홍보 전략 기획</li>
+        <li>PT 자료 및 콘텐츠 디자인 제작</li>
+      </ul>
+      <div class="award-btn">최우수상</div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-period">2020.07 — 2020.12</div>
+      <div class="activity-name">한국수자원공사</div>
+      <ul class="activity-bullets">
+        <li>월별 미션 기반 홍보 영상 기획·제작</li>
+        <li>수자원공사 서비스 홍보 콘텐츠 운영</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 푸터 -->
+<footer>
+  <a class="footer-contact" href="mailto:hojin315@naver.com">
+    <div class="footer-name">YOO HOJIN</div>
+    <div class="footer-divider"></div>
+    <div class="footer-cta">
+      <span class="footer-cta-label">Contact · 연락 주시면 감사하겠습니다</span>
+      <span class="footer-email-link">hojin315@naver.com →</span>
+    </div>
+  </a>
+</footer>
+
+<!-- ── MODALS ── -->
+
+<div id="modal-shorts" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-shorts')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-shorts')">✕</button>
+    <div class="modal-tag">브레드이발소</div>
+    <div class="modal-title">브레드이발소 오리지널 쇼츠 콘텐츠 기획·운영</div>
+    <div class="modal-period">2025.07 – 2026.03</div>
+    <div class="modal-summary">브레드이발소의 인지도 확산과 팬 유입을 위해 트렌드를 반영한 오리지널 쇼츠 콘텐츠를 기획하고 운영</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 기획 및 여러 제작 부서와의 커뮤니케이션 필요 — 70% 기여</li>
+      <li><strong>타겟:</strong> 1020세대</li>
+      <li><strong>목적:</strong> 시청자의 흥미 유발 + 조회수 향상</li>
+    </ul>
+    <div class="modal-section-title">Problem</div>
+    <ul class="modal-list">
+      <li>극장판 홍보 시기와 맞물려 채널 콘텐츠가 홍보 중심으로 편중되며 기존 팬 대상 콘텐츠의 재미와 몰입도가 저하</li>
+      <li>오리지널 쇼츠로서의 재미를 유지하면서도 홍보 메시지를 자연스럽게 녹여야 하는 이중 과제 발생</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li>극장판 홍보 흐름을 유지하면서도 개별 콘텐츠 자체의 재미와 완결성을 갖춘 오리지널 쇼츠 기획</li>
+      <li>캐릭터 성격 기반 상황극 포맷을 활용해 콘텐츠 소비 → 채널 재방문 → 구독으로 이어지는 유입 구조 설계</li>
+    </ul>
+    <div class="modal-section-title">Performance</div>
+    <ul class="modal-list">
+      <li>한 달 내 조회수 <strong>1,000만 이상</strong> 콘텐츠 2편 달성 — 오리지널 쇼츠 포맷의 확산 가능성 검증</li>
+      <li>시청자 참여율 <strong>69% → 72.8%</strong> 상승, 이탈률 감소</li>
+      <li>댓글 내 영화 관련 언급 증가 → 자연스러운 홍보 효과 확인</li>
+    </ul>
+    <div class="modal-section-title">Roles & Responsibilities</div>
+    <ul class="modal-list">
+      <li>타겟(1020세대) 및 트렌드 분석 기반 밈/패러디 콘텐츠 기획</li>
+      <li>콘텐츠별 조회수·공유·팔로워 전환율 등 핵심 지표 분석 및 성과 관리</li>
+      <li>데이터 기반 인사이트를 다음 콘텐츠 기획에 반영 — 트렌드 변화 빠르게 적용</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>쇼츠는 단순 영상 편집이 아닌 타겟의 공감과 반응을 유도하는 구조 설계라는 점을 체득</li>
+      <li>홍보 메시지도 직접 전달하기보다 상황과 캐릭터 안에 자연스럽게 녹일 때 반응이 높아진다는 인사이트 도출</li>
+    </ul>
+    <div class="modal-section-title">Contents</div>
+    <div class="modal-showcase">
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/yywAVG4YBnM" target="_blank"><img src="https://img.youtube.com/vi/yywAVG4YBnM/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/uDnjn-SSNNo" target="_blank"><img src="https://img.youtube.com/vi/uDnjn-SSNNo/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/yQ0hGiCyaxA" target="_blank"><img src="https://img.youtube.com/vi/yQ0hGiCyaxA/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/2DLL2MUl4Qg" target="_blank"><img src="https://img.youtube.com/vi/2DLL2MUl4Qg/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/FcIe1kFfTq0" target="_blank"><img src="https://img.youtube.com/vi/FcIe1kFfTq0/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/Moq8I1KmG2k" target="_blank"><img src="https://img.youtube.com/vi/Moq8I1KmG2k/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-movie3" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-movie3')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-movie3')">✕</button>
+    <div class="modal-tag">브레드이발소</div>
+    <div class="modal-title">극장판 3기 홍보 영상(런칭·티저·메인) 기획·제작</div>
+    <div class="modal-period">2025.08 – 2025.10</div>
+    <div class="modal-summary">브레드이발소 극장판 3기 개봉에 맞춰 런칭·티저·메인 예고편을 포함한 홍보 영상 전반을 기획·제작</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 런칭·메인 예고편 영상 편집 및 쇼츠 콘텐츠 제작 수행</li>
+      <li><strong>타겟:</strong> 1020세대 및 자녀를 둔 가족 단위 관객</li>
+      <li><strong>목적:</strong> 극장 개봉 인지도 확산 및 관람 유도</li>
+    </ul>
+    <div class="modal-section-title">Problem</div>
+    <ul class="modal-list">
+      <li>기존 극장판 대비 더 높은 관객 유입이 필요했으나 팬층 외 신규 관객을 끌어들일 흥미 요소가 부족</li>
+      <li>굿즈·이벤트 정보 전달이 단발성에 그쳐 관람 전 기대감을 지속적으로 형성할 콘텐츠가 부족</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li>단순 요약이 아닌 '악당' 테마를 중심으로 서사를 재구성,<br>세계관 설명과 흐름을 유지해 하나의 스토리처럼 몰입할 수 있는 예고편 구조로 설계</li>
+      <li>ChatGPT로 컨셉 설계 후 LMArena·Gemini로 이미지 생성 → Photoshop 보정 → Kling으로 영상화.<br>주차별 신규 캐릭터·굿즈 씬 제작 — 기존 에피소드 장면의 한계를 AI 생성으로 돌파</li>
+    </ul>
+    <div class="modal-section-title">Performance</div>
+    <ul class="modal-list">
+      <li>런칭·티저·메인 예고편 평균 조회수 <strong>6.3만 → 12만 (약 2배) 상승</strong></li>
+    </ul>
+    <div class="modal-section-title">Roles & Responsibilities</div>
+    <ul class="modal-list">
+      <li>극장판 홍보용 숏폼 콘텐츠 및 썸네일 제작</li>
+      <li>예고편 핵심 흥미 요소 분석해 편집 포인트와 메시지 구조 설계</li>
+      <li>주차별 홍보 영상에 AI 활용 캐릭터 굿즈 장면 재구성·제작</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>콘텐츠는 완성도보다 적절한 타이밍과 핵심 포인트 전달이 더 중요하다는 점을 체감</li>
+      <li>관객의 흥미를 유도하는 지점을 중심으로 구성하고 영상의 흐름을 유지하는 편집 구조의 중요성을 이해</li>
+    </ul>
+    <div class="modal-section-title">Contents</div>
+    <div class="modal-showcase">
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=ot3R39lIuDk" target="_blank"><img src="https://img.youtube.com/vi/ot3R39lIuDk/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=WdUixeb165s" target="_blank"><img src="https://img.youtube.com/vi/WdUixeb165s/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=2GGOplO6TQs" target="_blank"><img src="https://img.youtube.com/vi/2GGOplO6TQs/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=zf281ivYPIQ" target="_blank"><img src="https://img.youtube.com/vi/zf281ivYPIQ/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=1zZ4XBKH3no" target="_blank"><img src="https://img.youtube.com/vi/1zZ4XBKH3no/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=JOdw_FPulbk" target="_blank"><img src="https://img.youtube.com/vi/JOdw_FPulbk/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-format" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-format')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-format')">✕</button>
+    <div class="modal-tag">브레드이발소</div>
+    <div class="modal-title">브레드이발소 편집 숏폼 포맷 전환 — AI 생성 파이프라인 설계</div>
+    <div class="modal-period">2024.07 – 2025.07</div>
+    <div class="modal-summary">6~7년 전 에피소드를 단순 컷편집하던 방식을 탈피해<br>AI 이미지·영상 생성 파이프라인을 직접 설계하고 트렌드 반영 포맷으로 전환</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 기획·프롬프트 설계·편집 전 과정 100% 직접 수행</li>
+      <li><strong>타겟:</strong> 1020세대</li>
+      <li><strong>목적:</strong> 기존 자산의 한계를 돌파하는 새 포맷 구축 + 조회수·참여율 향상</li>
+    </ul>
+    <div class="modal-section-title">Problem</div>
+    <ul class="modal-list">
+      <li>기존 편집 숏폼은 6~7년 전 에피소드 장면을 단순히 잘라 올리는 방식 — 최신 트렌드와 거리가 생기며 몰입도 저하</li>
+      <li>에피소드 내 장면만으로는 트렌드를 반영한 새 컨셉 구현 불가 — 콘텐츠 형식 자체를 바꿔야 하는 상황</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li><strong>컨셉 기획:</strong> 트렌드·밈 분석 → ChatGPT·Gemini로 컨셉 및 이미지 생성 프롬프트 설계</li>
+      <li><strong>이미지 생성:</strong> LMArena·Gemini로 복수 모델 비교 생성 → 최적 결과물 선택</li>
+      <li><strong>후보정:</strong> Photoshop으로 캐릭터 IP와의 어색한 부분 리터치</li>
+      <li><strong>영상화:</strong> Kling으로 이미지를 영상으로 변환해 숏폼에 삽입</li>
+      <li>이 파이프라인을 반복 적용 가능한 포맷으로 구조화 — 기존 IP 자산에 트렌드를 입히는 새 제작 방식 확립</li>
+    </ul>
+    <div class="modal-section-title">Performance</div>
+    <ul class="modal-list">
+      <li>'래퍼 타노스의 과거' <strong>조회수 435만·좋아요 15만 달성</strong> — 계정 내 역대 최고 성과</li>
+      <li>평균 전환율 약 0.05% 유지 — 조회수 규모에 비례한 유입 성과 확인</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>AI 생성 이미지를 영상에 자연스럽게 녹이려면 프롬프트 설계와 후보정이 세트로 움직여야 한다는 걸 직접 체득</li>
+      <li>트렌드는 가져오는 것이 아니라 기존 IP의 언어로 번역하는 작업 — 캐릭터와 맥락이 맞아야 반응이 터진다</li>
+    </ul>
+    <div class="modal-section-title">Contents</div>
+    <div class="modal-showcase">
+      <a class="modal-showcase-item" href="https://www.instagram.com/reel/DFKR4FsPNEV/" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/reel1_초밥브레드.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.instagram.com/reel/DJ3i4X6P-o8/" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/reel2_빵타버렸네.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.instagram.com/reel/DFFISwEv5pl/" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/reel3_래퍼타노스.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.instagram.com/reel/DJlhVdpvVAf/" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/reel4_치즈그리는대로.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.instagram.com/reel/DJ8siIgvTRD/" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/reel5_에겐버터.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.instagram.com/reel/DJYpe5lvxfP/" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/reel6_진격의빵스타.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-movie2" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-movie2')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-movie2')">✕</button>
+    <div class="modal-tag">브레드이발소</div>
+    <div class="modal-title">극장판 2기 홍보 콘텐츠 기획·제작</div>
+    <div class="modal-period">2024.07 – 2024.10</div>
+    <div class="modal-summary">브레드이발소 극장판 개봉에 맞춰 시리즈 팬과 신규 관객 유입을 위한 홍보 콘텐츠를 기획·제작</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 런칭 및 메인 예고편 영상 편집, 쇼츠 콘텐츠 제작 참여</li>
+      <li><strong>타겟:</strong> 1020세대 및 자녀를 둔 가족 단위 관객</li>
+      <li><strong>목적:</strong> 극장 개봉 인지도 확산 및 관람 유도</li>
+    </ul>
+    <div class="modal-section-title">Problem</div>
+    <ul class="modal-list">
+      <li>기존 극장판 대비 더 높은 관객 유입이 필요했으나 팬층 외 신규 관객을 끌어들일 흥미 요소가 부족</li>
+      <li>굿즈·이벤트 정보 전달이 단발성에 그쳐 관람 전 기대감을 지속적으로 형성할 콘텐츠가 부족</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li>극장판 내 유쾌한 장면을 활용한 숏폼 콘텐츠를 기획·제작하고 주기적으로 발행하여 자연스러운 바이럴 유도</li>
+      <li>굿즈·이벤트 정보를 시각적으로 강조한 콘텐츠를 제작해 관람 동기를 강화하고 방문 유입으로 연결</li>
+    </ul>
+    <div class="modal-section-title">Performance</div>
+    <ul class="modal-list">
+      <li>1기 대비 관객 수 <strong>28.6% 증가 (+57,661명)</strong> 성과 달성에 기여</li>
+    </ul>
+    <div class="modal-section-title">Roles & Responsibilities</div>
+    <ul class="modal-list">
+      <li>극장판 홍보용 숏폼 콘텐츠 및 썸네일 기획·제작</li>
+      <li>예고편 및 릴스 핵심 흥미 요소 분석해 편집 포인트와 메시지 구조 설계</li>
+      <li>주차별 관람 굿즈·이벤트 정보를 시각화한 콘텐츠 제작 및 발행</li>
+      <li>상영 시기(추석 연휴)에 맞춘 유튜브·인스타그램 콘텐츠 일정 기획 및 운영</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>콘텐츠는 '완성도'보다 적절한 타이밍과 핵심 포인트 전달이 더 중요하다는 점을 체감</li>
+      <li>성과는 개별 콘텐츠가 아니라 전략적인 배치와 반복 노출 구조에서 만들어진다는 인사이트 확보</li>
+    </ul>
+    <div class="modal-section-title">Contents</div>
+    <div class="modal-showcase">
+      <a class="modal-showcase-item" href="https://youtu.be/xwRH3n6d_Xs" target="_blank"><img src="https://img.youtube.com/vi/xwRH3n6d_Xs/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/08cjU_We-1A" target="_blank"><img src="https://img.youtube.com/vi/08cjU_We-1A/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/_GvPyzSL_WY" target="_blank"><img src="https://img.youtube.com/vi/_GvPyzSL_WY/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/Z9yGEDQVlm4" target="_blank"><img src="https://img.youtube.com/vi/Z9yGEDQVlm4/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=uJ8YamOl1Ls" target="_blank"><img src="https://img.youtube.com/vi/uJ8YamOl1Ls/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=tQiCHqT8i_E" target="_blank"><img src="https://img.youtube.com/vi/tQiCHqT8i_E/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-thumbnail" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-thumbnail')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-thumbnail')">✕</button>
+    <div class="modal-tag">브레드이발소</div>
+    <div class="modal-title">유튜브 썸네일 기획·제작 및 클릭률 개선</div>
+    <div class="modal-period">2024.07 – 2025.02</div>
+    <div class="modal-summary">브레드이발소의 세계관과 트렌드를 시각적으로 재해석하여 유튜브 클릭률을 높이는 썸네일을 기획·제작</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 썸네일 기획 및 디자인 전 과정 100% 직접 수행</li>
+      <li><strong>타겟:</strong> 1020세대</li>
+      <li><strong>목적:</strong> 시청자의 흥미를 유도하고 CTR을 높이는 썸네일 기획·제작</li>
+    </ul>
+    <div class="modal-section-title">Problem</div>
+    <ul class="modal-list">
+      <li>기존 썸네일은 반복적인 형식과 제한된 소재로 구성되어 클릭을 유도하는 요소가 부족</li>
+      <li>콘텐츠 노출은 유지되었지만 CTR, 조회수, 구독자 증가로 이어지지 않는 구조적 한계 존재</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li>썸네일을 단순 장면 캡처에서 시청자의 호기심을 유도하는 감정·반전 중심 이미지로 전환</li>
+      <li>시즌 이슈·트렌드 콘텐츠를 반영한 썸네일을 기획하여 시의성과 클릭 유도 요소를 동시에 강화</li>
+      <li>일부 썸네일에 AI 이미지 생성 방식 도입 — LMArena·Gemini로 이미지 생성 후 Photoshop으로 보정.<br>에피소드 캡처만으론 구현할 수 없는 컨셉 실현</li>
+    </ul>
+    <div class="modal-section-title">Performance</div>
+    <ul class="modal-list">
+      <li>입사 전/후 4개월 비교 기준 CTR <strong>5.7% → 6.0%</strong> 상승</li>
+      <li>예상 수익 <strong>$8,500 이상</strong> 증가</li>
+      <li>구독자 증가율 약 <strong>12%</strong> 향상</li>
+    </ul>
+    <div class="modal-section-title">Roles & Responsibilities</div>
+    <ul class="modal-list">
+      <li>이벤트·트렌드 이슈 기반 썸네일 기획 — 캐릭터 중심 구조 → 클릭 유도형으로 전환</li>
+      <li>YouTube Studio A/B 테스트를 활용해 썸네일별 CTR 및 시청 시간 성과 비교·검증</li>
+      <li>콘텐츠 업로드 일정 수립 및 운영 총괄</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>썸네일은 단순한 시각 요소가 아니라 사용자의 클릭을 유도하는 '상황 설계'라는 점을 학습</li>
+      <li>개인적인 흥미보다 대중이 공감할 수 있는 보편적 상황과 감정을 반영할 때 CTR과 반응이<br>더 높아진다는 인사이트 확인</li>
+    </ul>
+    <div class="modal-section-title">Contents</div>
+    <div class="modal-showcase">
+      <a class="modal-showcase-item" href="https://youtu.be/E2lOltKIzb0" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/고죠_브레드.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/Hj5g5E3pvL8" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/마법4.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/_EQGgJIEh2o" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/붕어빵3.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/4RtP7dSKPw0" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/수능1.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/PhY0vqEZKCk" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/입맛2.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/QczJPAoTt3Q" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/승부욕2.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-cheritoon" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-cheritoon')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-cheritoon')">✕</button>
+    <div class="modal-tag">체리툰</div>
+    <div class="modal-title">체리툰 오리지널 숏폼 콘텐츠 기획·제작</div>
+    <div class="modal-period">2025.09 – 2026.03</div>
+    <div class="modal-summary">트렌드 기반 숏폼 콘텐츠 전략 전환을 통해 조회수 300만+ 성과를 만든 오리지널 쇼츠 기획·제작</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 기획 및 여러 제작 부서와의 커뮤니케이션 필요 — 70% 기여</li>
+      <li><strong>타겟:</strong> 1020세대</li>
+      <li><strong>목적:</strong> 타겟의 관심을 유도하고 조회수를 확보할 수 있는 숏폼 콘텐츠 기획·제작</li>
+    </ul>
+    <div class="modal-section-title">Problem</div>
+    <ul class="modal-list">
+      <li>시즌 3 제작 지연으로 신규 콘텐츠 공급이 어려운 상황<br>→ 기존 재편집 콘텐츠만으로는 사용자 이탈을 막기 어려운 구조</li>
+      <li>캐릭터 IP의 인지도는 유지되고 있어 지속적인 노출과 팬 유입을 위한 대체 콘텐츠 전략이 필요</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li>숏폼 중심 콘텐츠 운영 전략으로 전환하고 트렌드·밈·시의성을 반영한 오리지널 콘텐츠 기획</li>
+      <li>캐릭터 성격 기반 상황극 포맷을 설계하여 반복 제작 가능한 콘텐츠 구조 구축</li>
+      <li>콘텐츠 소비 → 채널 재방문 → 구독으로 이어지는 유입 구조를 고려해 설계</li>
+    </ul>
+    <div class="modal-section-title">Performance</div>
+    <ul class="modal-list">
+      <li>4개월간 조회수 <strong>300만+ 숏폼 콘텐츠 6건</strong> 제작</li>
+      <li>시청자 평균 참여율 <strong>76.7% → 80.3%</strong> 상승</li>
+    </ul>
+    <div class="modal-section-title">Roles & Responsibilities</div>
+    <ul class="modal-list">
+      <li>트렌드 및 타겟 분석 기반 콘텐츠 기획 방향 수립</li>
+      <li>조회수·참여율 등 핵심 지표 분석 및 개선 방향 도출</li>
+      <li>데이터 기반으로 콘텐츠 전략을 반복 개선하며 제작 구조 구축</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>숏폼 콘텐츠는 단순 편집이 아니라 타겟과 상황을 기반으로 설계되어야 한다는 점을 학습</li>
+      <li>포맷 구조에 따라 조회수와 유입 성과가 달라지며 콘텐츠 기획 단계에서 구조 설계가 핵심이라는 인사이트 도출</li>
+    </ul>
+    <div class="modal-section-title">Contents</div>
+    <div class="modal-showcase">
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/xW2a31Hp7NU" target="_blank"><img src="https://img.youtube.com/vi/xW2a31Hp7NU/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/oCCEymTeZ30" target="_blank"><img src="https://img.youtube.com/vi/oCCEymTeZ30/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/oUYHEAERPb4" target="_blank"><img src="https://img.youtube.com/vi/oUYHEAERPb4/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/17EfNS_zj1E" target="_blank"><img src="https://img.youtube.com/vi/17EfNS_zj1E/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/Qdriop-D6wI" target="_blank"><img src="https://img.youtube.com/vi/Qdriop-D6wI/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/eFYV5kl4L2Q" target="_blank"><img src="https://img.youtube.com/vi/eFYV5kl4L2Q/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-crehoho" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-crehoho')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-crehoho')">✕</button>
+    <div class="modal-tag">Crehoho</div>
+    <div class="modal-title">감정 기반 체험형 콘텐츠 기획 — How are you Now?</div>
+    <div class="modal-period">2023.05 – 2023.11</div>
+    <div class="modal-summary">추상적인 감정을 관객이 직접 체험할 수 있는 구조로 설계한 콘텐츠 기획 프로젝트.<br>콜라주 아트워크 → 가상 전시 시나리오 → 굿즈로 이어지는 경험 확장 구조를 직접 기획·제작</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 전시 주제 선정부터 아트워크 기획·제작까지 전 과정 주도</li>
+      <li><strong>타겟:</strong> 개인의 감정을 공유하고 싶어하는 1020세대</li>
+      <li><strong>목적:</strong> 음악 가사의 감정을 시각화해 개인 경험을 공감 가능한 콘텐츠로 확장</li>
+    </ul>
+    <div class="modal-section-title">Problem</div>
+    <ul class="modal-list">
+      <li>음악 가사나 개인적 감정은 주관적이라 관객이 즉각적으로 공감하기 어려움</li>
+      <li>텍스트만으로는 감정의 뉘앙스 전달이 제한되어 단순 정보로 소비될 가능성 존재</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li>가사 속 상황을 시각적으로 재해석해 누구나 자신의 경험을 대입할 수 있는 이미지로 표현</li>
+      <li>개인적 감정을 '보이는 장면'으로 전환해 관객이 자신의 경험과 연결할 수 있도록 설계</li>
+      <li>콘텐츠 → 현장 체험 → 굿즈로 이어지는 경험 확장 구조 기획</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>콘텐츠는 단순히 감각적으로 만드는 것이 아니라, 관객의 경험과 연결될 때 공감을 만든다는 점을 체감</li>
+      <li>추상적인 감정도 시각화를 통해 보편적인 공감 요소로 확장될 수 있음을 확인</li>
+    </ul>
+    <div class="modal-section-title">Contents</div>
+    <div class="modal-showcase" style="grid-template-columns: repeat(2,1fr);">
+      <a class="modal-showcase-item" href="https://hojinyu315.github.io/vyoova/images/crehoho-poster1.png" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/crehoho-poster1.png" alt="포스터1"></a>
+      <a class="modal-showcase-item" href="https://hojinyu315.github.io/vyoova/images/crehoho-poster2.png" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/crehoho-poster2.png" alt="포스터2"></a>
+      <a class="modal-showcase-item" href="https://hojinyu315.github.io/vyoova/images/crehoho-bg.png" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/crehoho-bg.png" alt="배경"></a>
+      <a class="modal-showcase-item" href="https://hojinyu315.github.io/vyoova/images/crehoho-emotion.png" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/crehoho-emotion.png" alt="감정 콜라주"></a>
+    </div>
+    <div class="modal-showcase" style="grid-template-columns: repeat(3,1fr); margin-top: 8px;">
+      <a class="modal-showcase-item" href="https://hojinyu315.github.io/vyoova/images/crehoho-exhibition.jpg" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/crehoho-exhibition.jpg" alt="가상전시"></a>
+      <a class="modal-showcase-item" href="https://hojinyu315.github.io/vyoova/images/crehoho-largeart.jpg" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/crehoho-largeart.jpg" alt="대형아트"></a>
+      <a class="modal-showcase-item" href="https://hojinyu315.github.io/vyoova/images/crehoho-goods.jpg" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/crehoho-goods.jpg" alt="굿즈"></a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-cjenm" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-cjenm')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-cjenm')">✕</button>
+    <div class="modal-tag">CJ ENM</div>
+    <div class="modal-title">투니버스 IP 기반 콘텐츠 기획·운영 (썸네일·SNS)</div>
+    <div class="modal-period">2021.05 – 2021.11</div>
+    <div class="modal-summary">CJ ENM 투니버스 IP를 활용해 클릭을 만드는 썸네일과 콘텐츠처럼 소비되는 SNS 콘텐츠를 함께 설계.<br>감정·궁금증 중심 썸네일과 트렌드 기반 캐릭터 콘텐츠를 결합해 유입부터 반응까지 이어지는 콘텐츠 구조를 구축</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 썸네일 및 SNS 콘텐츠 기획·제작 전 과정 직접 수행</li>
+      <li><strong>타겟:</strong> 1020세대</li>
+      <li><strong>목적:</strong> 클릭 → 소비 → 반응으로 이어지는 구조 설계 및 성과 개선</li>
+    </ul>
+    <div class="modal-section-title">Problem</div>
+    <ul class="modal-list">
+      <li>기존 콘텐츠는 썸네일 클릭 이후 소비와 반응으로 이어지지 않는 구조적 한계 존재</li>
+      <li>홍보성 콘텐츠는 광고 느낌이 강해 자연스럽게 소비되지 못하고 이탈로 이어지는 문제 발생</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li>썸네일은 감정·궁금증 중심으로 클릭 유도, SNS 콘텐츠는 트렌드 기반 상황극으로 자연스러운 소비 유도</li>
+      <li>유입과 소비 각 단계에서 사용자 반응을 유도하는 구조로 개선</li>
+    </ul>
+    <div class="modal-section-title">Roles & Responsibilities</div>
+    <ul class="modal-list">
+      <li>감정·궁금증 중심 썸네일 기획으로 클릭 유도 개선</li>
+      <li>캐릭터 상황극 + 트렌드 반영 SNS 콘텐츠 제작으로 자연스러운 소비 유도</li>
+      <li>역할별 전략 분리를 통해 클릭과 반응을 각각 최적화</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>개인 취향보다 대중이 공감할 수 있는 상황·감정을 시각화하는 것이 중요함을 체감</li>
+      <li>콘텐츠는 적절한 타이밍과 포인트 설계, 반복 노출을 통해 성과로 이어진다는 인사이트 도출</li>
+    </ul>
+    <div class="modal-section-title">Contents</div>
+    <div class="modal-showcase">
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=gke95KRUs7M" target="_blank"><img src="https://img.youtube.com/vi/gke95KRUs7M/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=ARyvIJI8z1s" target="_blank"><img src="https://img.youtube.com/vi/ARyvIJI8z1s/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=Zfj72GyKyOg" target="_blank"><img src="https://img.youtube.com/vi/Zfj72GyKyOg/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=bupqY1qrSHE" target="_blank"><img src="https://img.youtube.com/vi/bupqY1qrSHE/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.instagram.com/p/CP-Y3CeMR2q/" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/뿌까_포스팅_1_최종.png" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.instagram.com/p/CUwx3YRBOdu/" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/포스팅_5.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOnOverlay(e, id) {
+  if (e.target === document.getElementById(id)) closeModal(id);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const sectionTypeMap = { why: 'why', problem: 'problem', solution: 'solution', performance: 'performance', roles: 'roles', lessons: 'lessons', contents: 'contents' };
+  document.querySelectorAll('.modal').forEach(modal => {
+    const titles = [...modal.querySelectorAll('.modal-section-title')];
+    titles.forEach(title => {
+      const key = Object.keys(sectionTypeMap).find(k => title.textContent.trim().toLowerCase().startsWith(k));
+      if (key) title.dataset.type = sectionTypeMap[key];
+      const section = document.createElement('div');
+      if (key) section.dataset.type = sectionTypeMap[key];
+      section.className = 'modal-section';
+      title.parentNode.insertBefore(section, title);
+      section.appendChild(title);
+      let next = section.nextElementSibling;
+      while (next && !next.classList.contains('modal-section-title') && !next.classList.contains('modal-section')) {
+        const toMove = next;
+        next = next.nextElementSibling;
+        section.appendChild(toMove);
+      }
+    });
+  });
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(el => {
+      el.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  }
+});
+
+const navLinks = document.querySelectorAll('.nav-links a');
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => link.classList.remove('active'));
+      const activeLink = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+      if (activeLink) activeLink.classList.add('active');
+    }
+  });
+}, { threshold: 0.3, rootMargin: '-60px 0px 0px 0px' });
+document.querySelectorAll('#about, #career, #projects, #activities').forEach(sec => navObserver.observe(sec));
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    } else {
+      entry.target.classList.remove('visible');
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll(
+  '.hero-left, .hero-photo, .metric-item, .philosophy-headline, .philosophy-card, .timeline-item, .project-card, .activity-item, .footer-inner'
+).forEach((el, i) => {
+  el.classList.add('fade-up');
+  if (i % 3 === 1) el.classList.add('fade-up-delay-1');
+  if (i % 3 === 2) el.classList.add('fade-up-delay-2');
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
